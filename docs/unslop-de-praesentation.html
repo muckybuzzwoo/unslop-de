@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>unslop-de Skill</title>
+<!-- Built with the visual-explainer slide engine, Warm Signal preset. surf not used, CSS/SVG only. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Azeret+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --font-mono: 'Azeret Mono', Consolas, monospace;
+    --bg: #faf6f0; --surface: #ffffff; --surface2: #f5ece0;
+    --border: rgba(60,40,20,0.10); --border-bright: rgba(60,40,20,0.18);
+    --text: #2c2a25; --text-dim: #6b655b;
+    --accent: #c2410c; --accent-dim: rgba(194,65,12,0.09);
+    --code-bg: #2c2520; --code-text: #f5ece0;
+    --green: #15803d; --green-dim: rgba(21,128,61,0.10);
+    --red: #b91c1c; --red-dim: rgba(185,28,28,0.10);
+    --mark: rgba(234,88,12,0.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1916; --surface: #262220; --surface2: #302b28;
+      --border: rgba(200,180,160,0.10); --border-bright: rgba(200,180,160,0.18);
+      --text: #f0e8dc; --text-dim: #b0a898;
+      --accent: #f07040; --accent-dim: rgba(240,112,64,0.12);
+      --code-bg: #141210; --code-text: #f0e8dc;
+      --green: #4ade80; --green-dim: rgba(74,222,128,0.12);
+      --red: #f87171; --red-dim: rgba(248,113,113,0.12);
+      --mark: rgba(240,112,64,0.28);
+    }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: var(--font-body); color: var(--text); background: var(--bg); overflow: hidden; }
+
+  /* Deck engine */
+  .deck { height: 100dvh; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+  .slide {
+    height: 100dvh; scroll-snap-align: start; overflow: hidden; position: relative;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: clamp(32px, 6vh, 72px) clamp(32px, 8vw, 120px); isolation: isolate;
+    opacity: 0; transform: translateY(40px) scale(0.98);
+    transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1);
+  }
+  .slide.visible { opacity: 1; transform: none; }
+  .slide .reveal { opacity: 0; transform: translateY(20px); transition: opacity .5s cubic-bezier(.16,1,.3,1), transform .5s cubic-bezier(.16,1,.3,1); }
+  .slide.visible .reveal { opacity: 1; transform: none; }
+  .slide.visible .reveal:nth-child(2) { transition-delay: .1s; }
+  .slide.visible .reveal:nth-child(3) { transition-delay: .2s; }
+  .slide.visible .reveal:nth-child(4) { transition-delay: .3s; }
+  .slide.visible .reveal:nth-child(5) { transition-delay: .4s; }
+  @media (prefers-reduced-motion: reduce) { .slide, .slide .reveal { opacity: 1 !important; transform: none !important; transition: none !important; } }
+
+  /* Nav chrome */
+  .deck-progress { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent); z-index: 100; transition: width .3s; pointer-events: none; }
+  .deck-dots { position: fixed; right: clamp(10px,2vw,24px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 8px; z-index: 100; padding: 8px; border-radius: 20px; background: color-mix(in srgb, var(--bg) 70%, transparent); backdrop-filter: blur(4px); }
+  .deck-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-dim); opacity: .3; border: none; cursor: pointer; transition: opacity .2s, transform .2s; }
+  .deck-dot:hover { opacity: .6; }
+  .deck-dot.active { opacity: 1; transform: scale(1.5); background: var(--accent); }
+  .deck-counter { position: fixed; bottom: clamp(10px,2vh,24px); right: clamp(10px,2vw,24px); font-family: var(--font-mono); font-size: 12px; color: var(--text-dim); z-index: 100; }
+  .deck-nav { position: fixed; bottom: clamp(10px,2vh,24px); left: clamp(10px,2vw,24px); display: flex; gap: 6px; z-index: 100; }
+  .deck-nav button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border-bright); background: var(--surface); color: var(--text); cursor: pointer; font-size: 16px; }
+  .deck-nav button:hover { border-color: var(--accent); color: var(--accent); }
+  .deck-hints { position: fixed; bottom: clamp(14px,2.4vh,28px); left: 50%; transform: translateX(-50%); font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); opacity: .7; z-index: 100; transition: opacity .5s; white-space: nowrap; }
+  .deck-hints.faded { opacity: 0; }
+
+  /* Typography */
+  .display { font-size: clamp(44px, 9vw, 112px); font-weight: 800; letter-spacing: -3px; line-height: .95; }
+  .heading { font-size: clamp(26px, 4.4vw, 46px); font-weight: 700; letter-spacing: -1px; line-height: 1.12; text-wrap: balance; }
+  .body { font-size: clamp(16px, 2vw, 22px); line-height: 1.6; color: var(--text-dim); text-wrap: pretty; }
+  .label { font-family: var(--font-mono); font-size: clamp(10px,1.1vw,13px); font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); margin-bottom: 12px; }
+  .subtitle { font-family: var(--font-mono); font-size: clamp(13px,1.6vw,18px); color: var(--text-dim); }
+  code, .mono { font-family: var(--font-mono); font-size: .88em; background: var(--accent-dim); color: var(--accent); padding: 1px 6px; border-radius: 4px; }
+  .bullets { list-style: none; margin-top: clamp(12px,2vh,24px); }
+  .bullets li { position: relative; padding: 8px 0 8px 22px; font-size: clamp(16px,1.9vw,21px); line-height: 1.5; color: var(--text-dim); }
+  .bullets li::before { content: ''; position: absolute; left: 0; top: 19px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .bullets li b { color: var(--text); }
+  .decor { position: absolute; pointer-events: none; z-index: -1; }
+
+  /* Layouts */
+  .title { align-items: center; text-align: center; background-image: radial-gradient(ellipse at 50% 30%, var(--accent-dim), transparent 55%); }
+  .title .display span { color: var(--accent); }
+  .two { display: grid; grid-template-columns: 3fr 2fr; gap: clamp(24px,4vw,64px); align-items: center; }
+  .two--rev { grid-template-columns: 2fr 3fr; }
+  .split { padding: 0; }
+  .split .panels { display: grid; grid-template-columns: 1fr 1fr; height: 100%; }
+  .split .panel { padding: clamp(32px,6vh,72px) clamp(28px,4vw,60px); display: flex; flex-direction: column; justify-content: center; }
+  .split .panel:first-child { background: var(--surface); }
+  .split .panel:last-child { background: var(--surface2); }
+
+  /* Cards */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: clamp(14px,2.2vh,24px) clamp(14px,1.6vw,22px); }
+  .card h3 { font-size: clamp(16px,1.8vw,21px); margin-bottom: 6px; }
+  .card p { font-size: clamp(14px,1.5vw,17px); color: var(--text-dim); line-height: 1.5; }
+  .grid { display: grid; gap: clamp(10px,1.6vw,18px); margin-top: clamp(14px,2.4vh,28px); }
+  .grid--3 { grid-template-columns: repeat(3, 1fr); }
+  .grid--5 { grid-template-columns: repeat(5, 1fr); }
+  .num { font-family: var(--font-mono); font-size: 13px; color: var(--accent); font-weight: 600; }
+
+  /* Pipeline */
+  .pipeline { display: flex; align-items: stretch; margin-top: clamp(16px,3vh,36px); }
+  .step { flex: 1; background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: 12px; padding: clamp(14px,2.4vh,26px) clamp(12px,1.4vw,20px); min-width: 0; }
+  .step .name { font-size: clamp(16px,1.9vw,22px); font-weight: 700; margin: 6px 0; }
+  .step .desc { font-size: clamp(13px,1.35vw,16px); color: var(--text-dim); line-height: 1.5; }
+  .arrow { display: flex; align-items: center; padding: 0 6px; color: var(--accent); opacity: .5; flex-shrink: 0; }
+
+  /* Before / after */
+  .ba-toggle { display: inline-flex; background: var(--surface2); border-radius: 999px; padding: 4px; margin: clamp(10px,2vh,20px) 0; align-self: flex-start; }
+  .ba-toggle button { border: none; background: transparent; padding: 8px 18px; border-radius: 999px; font: 600 15px var(--font-body); color: var(--text-dim); cursor: pointer; }
+  .ba-toggle button.on { background: var(--accent); color: #fff; }
+  .mail { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: clamp(16px,2.6vh,28px) clamp(16px,2vw,30px); font-size: clamp(14px,1.55vw,18px); line-height: 1.65; max-height: 62vh; overflow: auto; }
+  .mail p + p { margin-top: 10px; }
+  .mail mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 2px; cursor: help; position: relative; }
+  .mail mark:hover::after, .mail mark:focus::after { content: attr(data-tip); position: absolute; left: 0; top: 110%; z-index: 5; background: var(--code-bg); color: var(--code-text); font: 12px/1.4 var(--font-mono); padding: 6px 9px; border-radius: 6px; white-space: nowrap; }
+  .mail .ok { color: var(--green); font-weight: 600; }
+  .legend { font-size: 14px; color: var(--text-dim); margin-top: 10px; }
+
+  /* Register picker */
+  .reg-buttons { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-top: clamp(14px,2.4vh,28px); }
+  .reg-buttons button { border: 1px solid var(--border-bright); background: var(--surface); border-radius: 12px; padding: 14px 10px; font: 700 clamp(14px,1.6vw,19px) var(--font-body); color: var(--text); cursor: pointer; text-align: left; }
+  .reg-buttons button small { display: block; font: 400 12px var(--font-mono); color: var(--text-dim); margin-top: 4px; }
+  .reg-buttons button.on { border-color: var(--accent); background: var(--accent-dim); }
+  .reg-panel { margin-top: 14px; min-height: 150px; }
+  .reg-panel dl { display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; font-size: clamp(15px,1.7vw,19px); }
+  .reg-panel dt { font-family: var(--font-mono); font-size: 13px; color: var(--accent); padding-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+  .reg-panel dd { color: var(--text-dim); }
+
+  /* Quiz */
+  .quiz { display: grid; gap: 10px; margin-top: clamp(14px,2.4vh,28px); }
+  .q { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; }
+  .q .s { font-size: clamp(15px,1.7vw,19px); }
+  .q .btns { display: flex; gap: 6px; }
+  .q button { border: 1px solid var(--border-bright); background: var(--surface2); border-radius: 8px; padding: 6px 12px; font: 600 13px var(--font-body); color: var(--text); cursor: pointer; white-space: nowrap; }
+  .q .why { grid-column: 1 / -1; font-size: 14px; color: var(--text-dim); display: none; }
+  .q.done .why { display: block; }
+  .q.right { border-color: var(--green); background: var(--green-dim); }
+  .q.wrong { border-color: var(--red); background: var(--red-dim); }
+
+  /* Code */
+  .codeblock { background: var(--code-bg); color: var(--code-text); border-radius: 12px; padding: clamp(18px,3vh,32px) clamp(18px,2.4vw,32px); font: clamp(13px,1.5vw,17px)/1.8 var(--font-mono); position: relative; }
+  .codeblock .cm { color: #a89c8c; }
+  .codeblock .hl { color: #f59e6b; }
+  .codeblock .tag { position: absolute; top: -12px; left: 20px; background: var(--accent); color: #fff; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 4px; }
+
+  /* KPIs */
+  .kpis { display: grid; grid-template-columns: repeat(4,1fr); gap: clamp(10px,1.6vw,20px); margin-top: clamp(14px,2.4vh,28px); }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: clamp(14px,2.6vh,28px) clamp(14px,1.6vw,22px); }
+  .kpi .v { font-size: clamp(32px,5vw,58px); font-weight: 800; letter-spacing: -1.5px; color: var(--accent); }
+  .kpi .l { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--text-dim); margin-top: 6px; }
+  .kpi .bar { height: 6px; background: var(--surface2); border-radius: 3px; margin-top: 12px; overflow: hidden; }
+  .kpi .bar i { display: block; height: 100%; background: var(--green); }
+
+  .bleed { justify-content: flex-end; color: #fff; background: linear-gradient(135deg, #9a3412 0%, #c2410c 45%, #ea580c 100%); }
+  .bleed .heading { color: #fff; }
+  .bleed .body { color: rgba(255,255,255,.85); }
+  .bleed code { background: rgba(255,255,255,.18); color: #fff; }
+
+  @media (max-height: 700px) { .slide { padding: 24px clamp(28px,6vw,80px); } .mail { max-height: 54vh; } }
+  @media (max-width: 860px) {
+    .two, .two--rev, .split .panels { grid-template-columns: 1fr; }
+    .aside-svg { display: none; }
+    .grid--3, .grid--5, .kpis, .reg-buttons { grid-template-columns: 1fr 1fr; }
+    .pipeline { flex-direction: column; } .arrow { transform: rotate(90deg); justify-content: center; padding: 2px 0; }
+    .q { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- 1 TITLE -->
+  <section class="slide title">
+    <svg class="decor" style="top:0;right:0" width="140" height="140"><line x1="140" y1="0" x2="140" y2="50" stroke="var(--accent)" stroke-width="3" opacity=".25"/><line x1="90" y1="0" x2="140" y2="0" stroke="var(--accent)" stroke-width="3" opacity=".25"/></svg>
+    <p class="subtitle reveal" style="margin-bottom:24px">Ein Skill für Claude</p>
+    <h1 class="display reveal">unslop<span>-de</span></h1>
+    <p class="body reveal" style="margin-top:24px;max-width:720px">Deutsche Texte, die nicht nach KI klingen.<br>Für Mails, Angebote, Webseiten und Berichte.</p>
+  </section>
+
+  <!-- 2 PROBLEM -->
+  <section class="slide" style="background-image:radial-gradient(ellipse at 15% 85%, var(--accent-dim), transparent 50%)">
+    <div class="two">
+      <div>
+        <p class="label reveal">Das Problem</p>
+        <h2 class="heading reveal">Kunden erkennen KI-Texte. Und dann lesen sie nicht weiter.</h2>
+        <ul class="bullets reveal">
+          <li>KI schreibt glatt, lang und austauschbar.</li>
+          <li>Typisch: <b>„ganzheitlich“</b>, <b>„echter Mehrwert“</b>, <b>„nicht nur …, sondern auch“</b>.</li>
+          <li>Im Kundenkontakt wirkt das wie Werbung statt wie eine Zusage.</li>
+        </ul>
+      </div>
+      <svg class="aside-svg reveal" viewBox="0 0 260 220" width="100%" style="max-width:320px">
+        <rect x="20" y="20" width="220" height="150" rx="14" fill="var(--surface)" stroke="var(--border-bright)"/>
+        <rect x="40" y="44" width="150" height="10" rx="5" fill="var(--mark)"/>
+        <rect x="40" y="66" width="180" height="10" rx="5" fill="var(--surface2)"/>
+        <rect x="40" y="88" width="120" height="10" rx="5" fill="var(--mark)"/>
+        <rect x="40" y="110" width="170" height="10" rx="5" fill="var(--surface2)"/>
+        <rect x="40" y="132" width="90" height="10" rx="5" fill="var(--mark)"/>
+        <circle cx="205" cy="168" r="30" fill="var(--bg)" stroke="var(--accent)" stroke-width="4"/>
+        <line x1="226" y1="189" x2="248" y2="211" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>
+        <text x="205" y="175" text-anchor="middle" font-family="var(--font-mono)" font-size="18" font-weight="700" fill="var(--accent)">KI?</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 3 BEFORE / AFTER (interactive) -->
+  <section class="slide">
+    <p class="label reveal">Beispiel aus dem Test</p>
+    <h2 class="heading reveal">Eine Kundenmail zur Verzögerung</h2>
+    <div class="ba-toggle reveal" role="tablist">
+      <button class="on" data-ba="before">Vorher</button>
+      <button data-ba="after">Nachher</button>
+    </div>
+    <div class="mail reveal" id="mail-before">
+      <p><mark tabindex="0" data-tip="Briefformel aus dem Englischen">Ich hoffe, diese Nachricht erreicht Sie wohlbehalten.</mark></p>
+      <p><mark tabindex="0" data-tip="Entschuldigungskaskade">Wir möchten uns zutiefst und aufrichtig entschuldigen. Wir bedauern außerordentlich</mark> … <mark tabindex="0" data-tip="Mitgefühlsfloskel">wir verstehen Ihre Frustration voll und ganz.</mark></p>
+      <p><mark tabindex="0" data-tip="Nominalstil, Passiv: wer?">Die Durchführung weiterer Prüfungen erfolgt</mark> mit höchster Priorität. <mark tabindex="0" data-tip="Wer sagt das zu?">Es wird sichergestellt</mark>, dass sämtliche Fehler behoben werden.</p>
+      <p><mark tabindex="0" data-tip="Negativer Parallelismus + Floskeln">Es geht uns nicht nur um eine schnelle Lösung, sondern auch um nachhaltige, ganzheitliche Qualität mit echtem Mehrwert.</mark></p>
+      <p>Der Launch <mark tabindex="0" data-tip="Gestapelte Absicherung">könnte unter Umständen möglicherweise</mark> später stattfinden: vom 14.11. auf den 28.11.2026.</p>
+      <p>Wir melden uns <mark tabindex="0" data-tip="Anrede gewechselt: Sie → du">bei dir</mark>. <mark tabindex="0" data-tip="Schluss ohne nächsten Schritt">Wir freuen uns auf die weitere Zusammenarbeit!</mark></p>
+    </div>
+    <div class="mail reveal" id="mail-after" hidden>
+      <p>Es tut uns leid, aber wir müssen den Launch verschieben.</p>
+      <p>In der finalen Testphase haben wir festgestellt, dass die Anbindung des Zahlungsanbieters im Checkout nicht wie erwartet funktioniert. <span class="ok">Wir prüfen das gerade und beheben alle Fehler</span>, bevor der Launch stattfindet.</p>
+      <p>Nach aktuellem Stand verschiebt sich der Termin <span class="ok">vom 14.11.2026 auf den 28.11.2026</span>. Den Branch <code>checkout-v2</code> testen wir bis zum 21.11.2026 erneut.</p>
+      <p>Sobald es Neuigkeiten gibt, melden wir uns <span class="ok">bei Ihnen</span>. Bei Fragen erreichen Sie uns jederzeit.</p>
+    </div>
+    <p class="legend reveal" id="ba-legend">Fahr mit der Maus über eine Markierung. Dann siehst du das Muster.</p>
+  </section>
+
+  <!-- 4 BASIS -->
+  <section class="slide" style="background-image:radial-gradient(ellipse at 85% 20%, var(--accent-dim), transparent 50%)">
+    <p class="label reveal">Die Basis</p>
+    <h2 class="heading reveal">Worauf der Skill aufbaut</h2>
+    <div class="grid grid--3 reveal">
+      <div class="card"><p class="num">01</p><h3>Wikipedia-Listen</h3><p>„Anzeichen für KI-generierte Inhalte“ (DE) und „Signs of AI writing“ (EN). Von Autoren gepflegt, die täglich KI-Texte aussortieren.</p></div>
+      <div class="card"><p class="num">02</p><h3>Ideen aus pstack/unslop</h3><p>Register, Austauschbarkeitstest, Selbstcheck. Von <code>cursor/plugins</code>, MIT-Lizenz. Die Formulierungen sind neu auf Deutsch geschrieben.</p></div>
+      <div class="card"><p class="num">03</p><h3>Eigene Regeln für Deutsch</h3><p>Nominalstil, Business-Floskeln, Du/Sie, schlechte Nachrichten. Das fehlt in den englischen Vorlagen.</p></div>
+    </div>
+    <p class="body reveal" style="margin-top:clamp(16px,3vh,32px)"><b style="color:var(--text)">Wichtig:</b> Kein einzelnes Merkmal beweist KI. Ein Gedankenstrich allein ist kein Beweis. Erst die Häufung fällt auf.</p>
+  </section>
+
+  <!-- 5 PIPELINE -->
+  <section class="slide">
+    <p class="label reveal">So arbeitet er</p>
+    <h2 class="heading reveal">Vom Text zur sauberen Fassung</h2>
+    <div class="pipeline reveal">
+      <div class="step"><p class="num">01</p><p class="name">Text rein</p><p class="desc">Text einfügen, Dateipfad nennen oder die letzte Antwort nehmen.</p></div>
+      <div class="arrow"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="step"><p class="num">02</p><p class="name">Register wählen</p><p class="desc">Sachtext, Kunde, Werbetext oder Bewerbung. Ist es unklar, fragt er einmal.</p></div>
+      <div class="arrow"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="step"><p class="num">03</p><p class="name">Muster finden</p><p class="desc">Muster aus 9 Gruppen, von Floskeln bis Chatbot-Resten.</p></div>
+      <div class="arrow"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="step"><p class="num">04</p><p class="name">Selbstcheck</p><p class="desc">13 Fragen. Ist der Inhalt gleich? Sind Zitate und Code unberührt?</p></div>
+      <div class="arrow"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div class="step" style="border-top-color:var(--green)"><p class="num" style="color:var(--green)">05</p><p class="name">Text raus</p><p class="desc">Neue Fassung plus Liste: was geändert wurde und was bewusst nicht.</p></div>
+    </div>
+  </section>
+
+  <!-- 6 REGISTER (interactive) -->
+  <section class="slide" style="background-image:radial-gradient(ellipse at 20% 20%, var(--accent-dim), transparent 45%)">
+    <p class="label reveal">Vier Register</p>
+    <h2 class="heading reveal">Jede Textart hat eigene Regeln</h2>
+    <div class="reg-buttons reveal">
+      <button class="on" data-reg="0">Sachtext<small>Doku, Bericht</small></button>
+      <button data-reg="1">Kunde<small>Mail, Angebot</small></button>
+      <button data-reg="2">Werbetext<small>Webseite, Post</small></button>
+      <button data-reg="3">Bewerbung<small>Anschreiben, CV</small></button>
+    </div>
+    <div class="reg-panel card reveal" id="reg-panel"></div>
+  </section>
+
+  <!-- 7 SCHUTZREGELN -->
+  <section class="slide">
+    <p class="label reveal">Fünf Schutzregeln</p>
+    <h2 class="heading reveal">Was der Skill nie anfasst</h2>
+    <div class="grid grid--5 reveal">
+      <div class="card"><p class="num">01</p><h3>Inhalt</h3><p>Fakten, Zahlen und Namen bleiben. Nur die Form ändert sich.</p></div>
+      <div class="card"><p class="num">02</p><h3>Zitate</h3><p>Wortwörtlich. Ein umformuliertes Zitat ist ein gefälschtes.</p></div>
+      <div class="card"><p class="num">03</p><h3>Code</h3><p>Pfade, URLs, Versionen, Daten bleiben gleich. Nur Chatbot-Reste wie <code>utm_source</code> fliegen raus.</p></div>
+      <div class="card"><p class="num">04</p><h3>Nichts erfinden</h3><p>Keine neuen Quellen oder Zahlen. Lücken stehen in der Liste.</p></div>
+      <div class="card"><p class="num">05</p><h3>Offen legen</h3><p>Bei fremden Texten kommt immer die Änderungsliste mit.</p></div>
+    </div>
+  </section>
+
+  <!-- 8 KUNDENKONTAKT (split) -->
+  <section class="slide split">
+    <div class="panels">
+      <div class="panel">
+        <p class="label reveal">Kundenkontakt</p>
+        <h2 class="heading reveal" style="font-size:clamp(24px,3.4vw,38px)">Du oder Sie, Gendern</h2>
+        <ul class="bullets reveal">
+          <li>Die Anrede kommt <b>aus dem Ausgangstext</b>. Der Skill wechselt nie still.</li>
+          <li>Ist der Text gemischt, gilt die häufigere Form. Das steht in der Liste.</li>
+          <li>Ist die Anrede unklar, etwa bei englischem „you“, fragt er.</li>
+          <li><b>Gendern:</b> Die Form bleibt, wie sie ist. Er fügt nichts ein und streicht nichts.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <p class="label reveal">Schlechte Nachrichten</p>
+        <h2 class="heading reveal" style="font-size:clamp(24px,3.4vw,38px)">Eine Entschuldigung reicht</h2>
+        <div class="grid reveal" style="grid-template-columns:auto 1fr;align-items:center;gap:10px 14px">
+          <span class="num">01</span><span class="body" style="color:var(--text)">Was ist passiert?</span>
+          <span class="num">02</span><span class="body" style="color:var(--text)">Was tun wir?</span>
+          <span class="num">03</span><span class="body" style="color:var(--text)">Bis wann?</span>
+        </div>
+        <p class="body reveal" style="margin-top:20px">Keine Kaskade wie „wir bedauern zutiefst“. Kein „ich verstehe Ihren Ärger voll und ganz“.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 QUIZ (interactive) -->
+  <section class="slide" style="background-image:radial-gradient(ellipse at 80% 85%, var(--accent-dim), transparent 50%)">
+    <p class="label reveal">Mitmachen</p>
+    <h2 class="heading reveal">Der Austauschbarkeitstest</h2>
+    <p class="body reveal" style="margin-top:8px">Könnte der Satz so auch bei einer anderen Firma stehen? Dann fällt er durch.</p>
+    <div class="quiz reveal" id="quiz">
+      <div class="q" data-a="fail"><span class="s">„Wir bieten ganzheitliche Lösungen mit echtem Mehrwert.“</span><span class="btns"><button data-v="fail">Fällt durch</button><button data-v="pass">Besteht</button></span><span class="why">Passt auf jede Agentur. Was genau, für wen, mit welchem Ergebnis?</span></div>
+      <div class="q" data-a="pass"><span class="s">„Wir haben für den Verband 3.800 Profile in ein neues Portal migriert.“</span><span class="btns"><button data-v="fail">Fällt durch</button><button data-v="pass">Besteht</button></span><span class="why">Konkret: wer, was, wie viel. Das kann nur ihr schreiben.</span></div>
+      <div class="q" data-a="fail"><span class="s">„Unser Team steht für Leidenschaft, Kreativität und Exzellenz.“</span><span class="btns"><button data-v="fail">Fällt durch</button><button data-v="pass">Besteht</button></span><span class="why">Dreierschema aus Eigenschaften, ohne einen einzigen Beleg.</span></div>
+      <div class="q" data-a="pass"><span class="s">„Der Launch verschiebt sich auf den 28.11., weil der Checkout noch Fehler hat.“</span><span class="btns"><button data-v="fail">Fällt durch</button><button data-v="pass">Besteht</button></span><span class="why">Datum, Grund, Zusage. So sieht eine klare Kundenmail aus.</span></div>
+    </div>
+  </section>
+
+  <!-- 10 NUTZUNG -->
+  <section class="slide">
+    <div class="two two--rev">
+      <div>
+        <p class="label reveal">Optionen</p>
+        <h2 class="heading reveal">So rufst du ihn auf</h2>
+        <ul class="bullets reveal">
+          <li><b>Standard:</b> Er schreibt den Text neu und liefert die Liste dazu.</li>
+          <li><b>Prüf-Modus:</b> Mit „nur prüfen“ listet er die Fundstellen, ohne umzuschreiben.</li>
+          <li><b>Dateien:</b> Er zeigt die neue Fassung und schreibt erst nach deinem OK.</li>
+          <li><b>Englisch:</b> Er sagt, dass er für Deutsch gebaut ist, und fragt.</li>
+        </ul>
+      </div>
+      <div class="codeblock reveal">
+        <span class="tag">Claude Code</span>
+<span class="cm"># Text direkt mitgeben</span>
+<span class="hl">/unslop-de</span> Sehr geehrte Frau ...
+
+<span class="cm"># Datei überarbeiten</span>
+<span class="hl">/unslop-de</span> docs/angebot.md
+
+<span class="cm"># Nur prüfen</span>
+<span class="hl">/unslop-de</span> nur prüfen: docs/angebot.md
+
+<span class="cm"># Letzte Antwort von Claude</span>
+<span class="hl">/unslop-de</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 TESTS -->
+  <section class="slide" style="background-image:radial-gradient(ellipse at 50% 15%, var(--accent-dim), transparent 50%)">
+    <p class="label reveal">Getestet am 03.11.2026</p>
+    <h2 class="heading reveal">4 Slop-Texte, 33 Prüfpunkte, 2 Läufe</h2>
+    <div class="kpis reveal">
+      <div class="kpi"><div class="v">11/11</div><div class="l">Kundenmail</div><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="kpi"><div class="v">9/12</div><div class="l">Projektbericht</div><div class="bar"><i style="width:75%"></i></div></div>
+      <div class="kpi"><div class="v">7/7</div><div class="l">Über uns</div><div class="bar"><i style="width:100%"></i></div></div>
+      <div class="kpi"><div class="v">3/3</div><div class="l">Englisch</div><div class="bar"><i style="width:100%"></i></div></div>
+    </div>
+    <p class="body reveal" style="margin-top:clamp(16px,3vh,30px)">Lauf 1: 28 von 33. Danach haben wir 4 Lücken geschlossen. Lauf 2: 30 von 33, kein Fehler. Die 3 halben Punkte betreffen leere Sätze, die der Skill markiert statt streicht.</p>
+  </section>
+
+  <!-- 12 LIMITS -->
+  <section class="slide bleed">
+    <p class="label reveal" style="color:rgba(255,255,255,.75)">Grenzen</p>
+    <h2 class="heading reveal">Er macht Texte ehrlich. Gut machen sie erst eure Fakten.</h2>
+    <p class="body reveal" style="margin-top:16px;max-width:860px">Ohne Belege wird ein Floskeltext sehr kurz. Der Skill erfindet nichts und sagt dir, was fehlt. Er ist nur für Deutsch gebaut. Fragen und Feedback gern als Issue auf GitHub: <code>github.com/muckybuzzwoo/unslop-de</code></p>
+  </section>
+
+</div>
+
+<script>
+  // Before / after toggle
+  (function(){
+    var btns = document.querySelectorAll('[data-ba]');
+    var before = document.getElementById('mail-before'), after = document.getElementById('mail-after');
+    var legend = document.getElementById('ba-legend');
+    btns.forEach(function(b){ b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.classList.toggle('on', x === b); });
+      var isAfter = b.dataset.ba === 'after';
+      before.hidden = isAfter; after.hidden = !isAfter;
+      legend.textContent = isAfter ? 'Grün: jetzt mit Handelndem, Datum und richtiger Anrede. Alle Fakten sind geblieben.' : 'Fahr mit der Maus über eine Markierung. Dann siehst du das Muster.';
+    }); });
+  })();
+
+  // Register picker
+  (function(){
+    var data = [
+      { who: 'Dritte Person, kein Ich', tone: 'Nüchtern, keine Wertung, keine Meinung', rule: 'Nominalstil auflösen. Kein „Fazit“, kein „Herausforderungen und Ausblick“.', ex: 'Doku, Bericht, Protokoll, Angebotsanhang' },
+      { who: 'Ich oder wir', tone: 'Freundlich, aber ohne Werbesprache', rule: 'Klare Zusagen mit Datum. Gestapelte Absicherung wirkt wie fehlendes Commitment.', ex: 'Mail, Angebot, Statusbericht' },
+      { who: 'Wir oder ich', tone: 'Mit Stimme und Haltung', rule: 'Jede Qualitätsbehauptung braucht einen Beleg: eine Zahl, einen Kunden, ein Ergebnis.', ex: 'Webseite, Über uns, Landingpage, Social-Media-Post' },
+      { who: 'Ich', tone: 'Haltung und Motivation, belegt durch Fälle', rule: 'Keine Eigenschaftswörter ohne konkreten Fall. Keine Projekte oder Zahlen erfinden.', ex: 'Anschreiben, CV-Profil, LinkedIn-Profil' }
+    ];
+    var panel = document.getElementById('reg-panel');
+    var btns = document.querySelectorAll('[data-reg]');
+    function show(i){
+      var d = data[i];
+      panel.innerHTML = '<dl><dt>Person</dt><dd>' + d.who + '</dd><dt>Ton</dt><dd>' + d.tone + '</dd><dt>Kernregel</dt><dd>' + d.rule + '</dd><dt>Beispiele</dt><dd>' + d.ex + '</dd></dl>';
+      btns.forEach(function(b){ b.classList.toggle('on', +b.dataset.reg === i); });
+    }
+    btns.forEach(function(b){ b.addEventListener('click', function(){ show(+b.dataset.reg); }); });
+    show(0);
+  })();
+
+  // Quiz
+  document.querySelectorAll('#quiz .q').forEach(function(q){
+    q.querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){
+      q.classList.remove('right','wrong');
+      q.classList.add('done', b.dataset.v === q.dataset.a ? 'right' : 'wrong');
+    }); });
+  });
+
+  // SlideEngine (visual-explainer)
+  function SlideEngine(){
+    this.deck = document.querySelector('.deck');
+    this.slides = [].slice.call(document.querySelectorAll('.slide'));
+    this.current = 0; this.total = this.slides.length;
+    this.buildChrome(); this.bindEvents(); this.observe(); this.update();
+  }
+  SlideEngine.prototype.buildChrome = function(){
+    var self = this;
+    this.bar = document.createElement('div'); this.bar.className = 'deck-progress'; document.body.appendChild(this.bar);
+    var dots = document.createElement('div'); dots.className = 'deck-dots';
+    this.slides.forEach(function(_, i){ var d = document.createElement('button'); d.className = 'deck-dot'; d.title = 'Folie ' + (i + 1); d.onclick = function(){ self.goTo(i); }; dots.appendChild(d); });
+    document.body.appendChild(dots); this.dots = [].slice.call(dots.children);
+    var nav = document.createElement('div'); nav.className = 'deck-nav';
+    nav.innerHTML = '<button title="Zurück">←</button><button title="Weiter">→</button>';
+    nav.children[0].onclick = function(){ self.prev(); }; nav.children[1].onclick = function(){ self.next(); };
+    document.body.appendChild(nav);
+    this.counter = document.createElement('div'); this.counter.className = 'deck-counter'; document.body.appendChild(this.counter);
+    var hints = document.createElement('div'); hints.className = 'deck-hints'; hints.textContent = 'Pfeiltasten oder Scrollen zum Blättern'; document.body.appendChild(hints); this.hints = hints;
+    this.hintTimer = setTimeout(function(){ hints.classList.add('faded'); }, 4000);
+  };
+  SlideEngine.prototype.bindEvents = function(){
+    var self = this;
+    document.addEventListener('keydown', function(e){
+      if (e.target.closest('input,textarea,[contenteditable]')) return;
+      if (['ArrowDown','ArrowRight','PageDown',' '].indexOf(e.key) > -1) { e.preventDefault(); self.next(); }
+      else if (['ArrowUp','ArrowLeft','PageUp'].indexOf(e.key) > -1) { e.preventDefault(); self.prev(); }
+      else if (e.key === 'Home') { e.preventDefault(); self.goTo(0); }
+      else if (e.key === 'End') { e.preventDefault(); self.goTo(self.total - 1); }
+      self.fadeHints();
+    });
+    var tY;
+    this.deck.addEventListener('touchstart', function(e){ tY = e.touches[0].clientY; }, { passive: true });
+    this.deck.addEventListener('touchend', function(e){ var dy = tY - e.changedTouches[0].clientY; if (Math.abs(dy) > 50) { dy > 0 ? self.next() : self.prev(); } });
+  };
+  SlideEngine.prototype.observe = function(){
+    var self = this;
+    var obs = new IntersectionObserver(function(entries){ entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('visible'); self.current = self.slides.indexOf(en.target); self.update(); } }); }, { threshold: 0.5 });
+    this.slides.forEach(function(s){ obs.observe(s); });
+  };
+  SlideEngine.prototype.goTo = function(i){ this.slides[Math.max(0, Math.min(i, this.total - 1))].scrollIntoView({ behavior: 'smooth' }); };
+  SlideEngine.prototype.next = function(){ if (this.current < this.total - 1) this.goTo(this.current + 1); };
+  SlideEngine.prototype.prev = function(){ if (this.current > 0) this.goTo(this.current - 1); };
+  SlideEngine.prototype.update = function(){
+    this.bar.style.width = ((this.current + 1) / this.total * 100) + '%';
+    var c = this.current; this.dots.forEach(function(d, i){ d.classList.toggle('active', i === c); });
+    this.counter.textContent = (this.current + 1) + ' / ' + this.total;
+  };
+  SlideEngine.prototype.fadeHints = function(){ clearTimeout(this.hintTimer); this.hints.classList.add('faded'); };
+
+  document.addEventListener('DOMContentLoaded', function(){ new SlideEngine(); });
+</script>
+</body>
+</html>

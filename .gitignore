@@ -1,0 +1,6 @@
+# Local notes and deploy commands
+CLAUDE.md
+
+# Test run outputs (contain local paths)
+tests/output/
+tests/output-run2/
