@@ -1,8 +1,8 @@
 # unslop-de
 
-Ein Skill für Claude, der deutsche Texte von typischen KI-Mustern befreit. Er passt den Text an die Textart an: Sachtext, Kundenkommunikation, Werbetext oder Bewerbung.
+Ein Skill für Claude, der deutsche Texte von typischen KI-Mustern befreit. Er passt den Text an die Textart an: Sachtext, Kundenkommunikation, Werbetext, Meinungstext oder Bewerbung. Ist der Text nicht deutsch, überarbeitet er ihn in dessen eigener Sprache und übersetzt nur auf Wunsch.
 
-*A Claude skill that removes typical AI writing patterns from German texts. German only.*
+*A Claude skill that removes typical AI writing patterns from German texts. A text in another language is revised in that language, never translated unasked.*
 
 ## Was er macht
 

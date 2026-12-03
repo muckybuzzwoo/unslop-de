@@ -249,7 +249,7 @@
     <div class="pipeline reveal">
       <div class="step"><p class="num">01</p><p class="name">Text rein</p><p class="desc">Text einfügen, Dateipfad nennen oder die letzte Antwort nehmen.</p></div>
       <div class="arrow"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
-      <div class="step"><p class="num">02</p><p class="name">Register wählen</p><p class="desc">Sachtext, Kunde, Werbetext oder Bewerbung. Ist es unklar, fragt er einmal.</p></div>
+      <div class="step"><p class="num">02</p><p class="name">Register wählen</p><p class="desc">Sachtext, Kunde, Werbetext, Meinungstext oder Bewerbung. Ist es unklar, fragt er einmal.</p></div>
       <div class="arrow"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
       <div class="step"><p class="num">03</p><p class="name">Muster finden</p><p class="desc">Muster aus 9 Gruppen, von Floskeln bis Chatbot-Resten.</p></div>
       <div class="arrow"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M5 12h14m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
@@ -261,13 +261,14 @@
 
   <!-- 6 REGISTER (interactive) -->
   <section class="slide" style="background-image:radial-gradient(ellipse at 20% 20%, var(--accent-dim), transparent 45%)">
-    <p class="label reveal">Vier Register</p>
+    <p class="label reveal">Fünf Register</p>
     <h2 class="heading reveal">Jede Textart hat eigene Regeln</h2>
     <div class="reg-buttons reveal">
       <button class="on" data-reg="0">Sachtext<small>Doku, Bericht</small></button>
       <button data-reg="1">Kunde<small>Mail, Angebot</small></button>
       <button data-reg="2">Werbetext<small>Webseite, Post</small></button>
-      <button data-reg="3">Bewerbung<small>Anschreiben, CV</small></button>
+      <button data-reg="3">Meinungstext<small>Essay, Kommentar</small></button>
+      <button data-reg="4">Bewerbung<small>Anschreiben, CV</small></button>
     </div>
     <div class="reg-panel card reveal" id="reg-panel"></div>
   </section>
@@ -294,7 +295,7 @@
         <ul class="bullets reveal">
           <li>Die Anrede kommt <b>aus dem Ausgangstext</b>. Der Skill wechselt nie still.</li>
           <li>Ist der Text gemischt, gilt die häufigere Form. Das steht in der Liste.</li>
-          <li>Ist die Anrede unklar, etwa bei englischem „you“, fragt er.</li>
+          <li>Ist die Anrede unklar, fragt er einmal nach. Im Sachtext entfällt die Frage.</li>
           <li><b>Gendern:</b> Die Form bleibt, wie sie ist. Er fügt nichts ein und streicht nichts.</li>
         </ul>
       </div>
@@ -334,7 +335,7 @@
           <li><b>Standard:</b> Er schreibt den Text neu und liefert die Liste dazu.</li>
           <li><b>Prüf-Modus:</b> Mit „nur prüfen“ listet er die Fundstellen, ohne umzuschreiben.</li>
           <li><b>Dateien:</b> Er zeigt die neue Fassung und schreibt erst nach deinem OK.</li>
-          <li><b>Englisch:</b> Er sagt, dass er für Deutsch gebaut ist, und fragt.</li>
+          <li><b>Englisch:</b> Er sagt, dass er für Deutsch gebaut ist, und überarbeitet in der Quellsprache. Übersetzt wird nur auf Wunsch.</li>
         </ul>
       </div>
       <div class="codeblock reveal">
@@ -396,6 +397,7 @@
       { who: 'Dritte Person, kein Ich', tone: 'Nüchtern, keine Wertung, keine Meinung', rule: 'Nominalstil auflösen. Kein „Fazit“, kein „Herausforderungen und Ausblick“.', ex: 'Doku, Bericht, Protokoll, Angebotsanhang' },
       { who: 'Ich oder wir', tone: 'Freundlich, aber ohne Werbesprache', rule: 'Klare Zusagen mit Datum. Gestapelte Absicherung wirkt wie fehlendes Commitment.', ex: 'Mail, Angebot, Statusbericht' },
       { who: 'Wir oder ich', tone: 'Mit Stimme und Haltung', rule: 'Jede Qualitätsbehauptung braucht einen Beleg: eine Zahl, einen Kunden, ein Ergebnis.', ex: 'Webseite, Über uns, Landingpage, Social-Media-Post' },
+      { who: 'Ich oder wir', tone: 'Haltung ist der Zweck des Textes', rule: 'Die Haltung bleibt, wie sie ist: nicht gestrichen, nicht verstärkt. Appelle bleiben Appelle.', ex: 'Essay, Kommentar, Blogpost, Meinungs-Post' },
       { who: 'Ich', tone: 'Haltung und Motivation, belegt durch Fälle', rule: 'Keine Eigenschaftswörter ohne konkreten Fall. Keine Projekte oder Zahlen erfinden.', ex: 'Anschreiben, CV-Profil, LinkedIn-Profil' }
     ];
     var panel = document.getElementById('reg-panel');

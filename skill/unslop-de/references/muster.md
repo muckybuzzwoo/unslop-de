@@ -116,6 +116,8 @@ Fasse dich. KI-Texte sind oft zu lang und zu stark gegliedert. Nicht jeder Gedan
 
 Verzichte auf einen abschließenden „Fazit“-Abschnitt und auf zusammenfassende Absätze am Ende, die den Text wiederholen. Typische Einleitungen sind „zusammenfassend“, „insgesamt“ und „abschließend lässt sich sagen“. Das ist der Stil wissenschaftlicher Aufsätze. Eine Zusammenfassung gehört, wenn überhaupt, an den Anfang.
 
+Zieh Doppelungen über den ganzen Text zusammen. In langen KI-Texten wiederholt ein späteres Kapitel ein früheres mit anderen Worten, oft mehrfach. Eine zweite Nennung derselben Aussage ist kein neuer Inhalt, deshalb darfst du die Stellen zusammenlegen. Bedingung: die spätere Stelle enthält keine Tatsache, Zahl oder Einschränkung, die nicht schon oben steht. Enthält sie eine, wandert diese an die erste Stelle, und nur der Rest fällt weg. Jede Zusammenlegung steht mit den betroffenen Abschnitten in der Änderungsliste. In einem langen Text ist das meist die größte Kürzung.
+
 Verzichte auf den schematischen Baustein „Herausforderungen und Ausblick“ mit Wendungen wie „Trotz seiner Erfolge steht … vor mehreren Herausforderungen“, „Zukunftsaussichten“, „Vermächtnis“. Diese Struktur ist ein starkes Signal. Erwähne konkrete Probleme dort, wo sie inhaltlich hingehören.
 
 Meide generische Schlusssätze: „Die Zukunft sieht vielversprechend aus“, „Wir freuen uns auf die weitere Zusammenarbeit“ ohne konkreten nächsten Schritt. Nenne einen Termin, eine Zusage oder eine Frage.
