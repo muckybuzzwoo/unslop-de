@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 (2026-12-03)
 
 Added
 - Schutzregel 1 now bans new sentences: rewriting may reshape existing sentences, never add one that states an intent, a promise or a transition. Closes the "Dabei wollen wir die Fehler schnell und gründlich beheben" case from run 2.
