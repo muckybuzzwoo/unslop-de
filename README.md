@@ -40,7 +40,16 @@ Optional: Soll der Skill nur per `/unslop-de` starten und nie von selbst, in `~/
 
 ### claude.ai
 
-Die fertige `unslop-de-skill.zip` aus dem [neuesten Release](https://github.com/muckybuzzwoo/unslop-de/releases/latest) herunterladen und in claude.ai als eigenen Skill hochladen. Alternativ den Ordner `skill/unslop-de` selbst als ZIP packen.
+Die fertige `.skill`-Datei aus dem [neuesten Release](https://github.com/muckybuzzwoo/unslop-de/releases/latest) herunterladen und in claude.ai unter Einstellungen → Plugins hochladen.
+
+Eine `.skill`-Datei ist ein ZIP mit genau einem Ordner `unslop-de/` darin, `SKILL.md` direkt in diesem Ordner, kein Plugin-Manifest. Selbst bauen unter Windows (PowerShell 7):
+
+```powershell
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+[System.IO.Compression.ZipFile]::CreateFromDirectory("$PWD\skill\unslop-de", "$PWD\unslop-de.skill", 'Optimal', $true)
+```
+
+`CreateFromDirectory` statt `Compress-Archive`: PowerShell schreibt sonst Pfade mit Rückwärts-Schrägstrich, die der Upload ablehnt.
 
 ## Aufruf
 
