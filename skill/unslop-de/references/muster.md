@@ -2,6 +2,18 @@
 
 Ergänzung zu `SKILL.md`. Die Schutzregeln aus `SKILL.md` stehen über allem, was hier steht. Kein einzelnes Muster beweist maschinelle Herkunft, auffällig ist die Häufung. Jedes Muster hat einen Grund; wer den Grund kennt, kann im Zweifel selbst entscheiden.
 
+## Inhalt
+
+1. [Belege und Fakten](#belege-und-fakten): erfundene und unpassende Quellen, unbelegte Behauptungen
+2. [Nominalstil und Passiv](#nominalstil-und-passiv): das auffälligste Muster im Deutschen, Handelnder fehlt
+3. [Sprache und Ton](#sprache-und-ton): aufgeblähte Bedeutung, Werbesprache, Weasel-Wording, Modewörter
+4. [Business- und Denglisch-Floskeln](#business--und-denglisch-floskeln): leere Bewertungswörter, leere Substantive, leere Wendungen
+5. [Satzbau und Formulierung](#satzbau-und-formulierung): Gedankenstriche, negativer Parallelismus, Dreierschema, gestapelte Absicherung
+6. [Struktur](#struktur): Fazit-Baustein, „Herausforderungen und Ausblick“, generische Schlusssätze
+7. [Formatierung](#formatierung): Fettdruck, Listen, Inline-Header, Emojis, Überschriften
+8. [Technische Artefakte](#technische-artefakte): Markdown-Reste, Chatbot-Zitierreste, Anführungszeichen
+9. [Dialog- und Meta-Reste](#dialog--und-meta-reste): Chatfloskeln, Briefformeln, Platzhalter
+
 ## Belege und Fakten
 
 Erfinde keine Quellen, Titel, Autoren, Jahreszahlen, Links, ISBNs oder DOIs. Das ist der wichtigste Punkt. KI-typisch ist der plausibel klingende, aber nicht existierende Beleg.

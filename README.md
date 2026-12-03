@@ -40,7 +40,7 @@ Optional: Soll der Skill nur per `/unslop-de` starten und nie von selbst, in `~/
 
 ### claude.ai
 
-Den Ordner `skill/unslop-de` als ZIP packen und in claude.ai als eigenen Skill hochladen.
+Die fertige `unslop-de-skill.zip` aus dem [neuesten Release](https://github.com/muckybuzzwoo/unslop-de/releases/latest) herunterladen und in claude.ai als eigenen Skill hochladen. Alternativ den Ordner `skill/unslop-de` selbst als ZIP packen.
 
 ## Aufruf
 
@@ -62,7 +62,7 @@ Im Chat auf claude.ai reicht ein Satz wie „Mach den Text mit unslop-de sauber�
 | `skill/unslop-de/references/register-bewerbung.md` | Zusatzregeln für Bewerbungen |
 | `tests/input/` | vier Slop-Texte zum Testen |
 | `tests/expected.md` | was der Skill bei jedem Text leisten muss |
-| `tests/results-2026-11-03.md` | Ergebnisse der ersten Testläufe |
+| `tests/results-*.md` | Ergebnisse der Blind-Testläufe, neuester zuletzt |
 | `docs/unslop-de-praesentation.html` | kurze interaktive Präsentation zum Skill |
 
 ## Grundlage

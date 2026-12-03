@@ -2,8 +2,7 @@
 CLAUDE.md
 
 # Test run outputs (contain local paths)
-tests/output/
-tests/output-run2/
+tests/output*/
 
 # Session handoffs (local only)
 .claude/session-handoffs/

@@ -1,10 +1,9 @@
 ---
 name: unslop-de
-description: "Überarbeitet deutsche Texte, die nach KI klingen, passend zum Zielregister Sachtext, Kundenkommunikation, Werbetext oder Bewerbung. Anzuwenden, wenn der Nutzer ausdrücklich darum bittet, einen deutschen Text von KI-Mustern zu befreien, zu entschwurbeln oder auf solche Muster zu prüfen."
+description: "Überarbeitet deutsche Texte, die nach KI klingen, und passt sie dem Zielregister an: Sachtext, Kundenkommunikation, Werbetext oder Bewerbung. Anzuwenden, wenn der Nutzer einen deutschen Text entschwurbeln, von KI-Mustern oder KI-Sprache befreien, menschlicher klingen lassen oder auf solche Muster prüfen lassen will. Typische Anfragen: „mach das weniger nach KI“, „unslop den Text“, „prüf die Mail auf KI-Floskeln“, „klingt das wie ChatGPT“."
+license: MIT
 metadata:
-  provenance: "Regeln aus de.wikipedia.org/wiki/Wikipedia:Anzeichen_für_KI-generierte_Inhalte und en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing. Ideen zu Register, Nominalstil, Austauschbarkeitstest und Selbstaudit nach cursor/plugins, pstack/skills/unslop, Commit 60c641e4fad674784b30abcf9f8915dea39df38d, Lizenz vor Weitergabe prüfen. Formulierungen eigenständig auf Deutsch verfasst."
-  review: "Menschlich geprüft, keine automatischen Schreibvorgänge ohne Bestätigung."
-  portability: "Nur Felder der Agent-Skills-Spec, damit der Skill in Claude Code, im Chat und über die API läuft. Command-only-Verhalten in Claude Code über skillOverrides user-invocable-only setzen, nicht über Frontmatter."
+  provenance: "Regelquellen, Lizenzhinweise und Aufbau stehen in der README.md des Projekts unslop-de."
 ---
 
 # unslop-de
@@ -51,16 +50,21 @@ Gilt in allen Registern.
 
 - Du oder Sie kommt aus dem Ausgangstext. Nie still wechseln. Mischt der Ausgangstext beide Formen, gilt die häufigere, und die Angleichung steht in der Änderungsliste. Die Anrede bleibt im ganzen Text gleich, auch in allen Formen wie „Ihnen“, „Ihr“, „dich“, „euch“. Die Sie-Formen schreibst du groß.
 - Ist die Anrede nicht erkennbar, etwa bei einer englischen Vorlage mit „you“ oder einem Text ganz ohne Anrede, frage einmal nach, statt zu raten.
+- Steckt die einzige Anrede des Textes in einer Stelle, die du streichen willst, geht die Anrede der Streichung vor, aber nicht dem Inhalt. In dieser Reihenfolge: Erstens, trage die Anrede in einen Satz, der eine prüfbare Aussage enthält und ohnehin stehen bleibt. Die Anrede in einen vorhandenen Satz zu setzen ist Umformulieren und kein neuer Satz, siehe Schutzregel 1. Zweitens, gibt es keinen solchen Satz, darf die Anrede entfallen; dann steht in der Änderungsliste, dass der Text jetzt ohne Anrede ist. Eine leere Stelle bleibt nie allein deshalb stehen, weil sie die Anrede trägt: jeder Satz muss den Austauschbarkeitstest für sich bestehen.
+
+  Beispiel: Steht die einzige Sie-Form in „Ihre Zufriedenheit ist unser Antrieb“, wird dieser Satz gestrichen, nicht umformuliert; er sagt nichts. Das Sie wandert in den Satz, der eine Aussage trägt: aus „Wir liefern in 48 Stunden“ wird „Wir liefern Ihnen in 48 Stunden“.
 - Gendern: die Form des Ausgangstexts bleibt. Füge keine Genderformen wie „Kund:innen“ oder „Kundinnen und Kunden“ ein und entferne keine.
 
 ## Schutzregeln
 
 Diese fünf Regeln stehen über allen Stilregeln. Im Konflikt gewinnen sie.
 
-1. Der Inhalt bleibt gleich. Geändert wird die Formulierung, nicht die Aussage. Keine Fakten, Zahlen, Namen, Einschränkungen oder Belege entfernen, ergänzen oder umdeuten. Wenn eine Straffung Inhalt kosten würde, schlage sie vor und führe sie nicht aus.
+1. Der Inhalt bleibt gleich. Geändert wird die Formulierung, nicht die Aussage. Keine Fakten, Zahlen, Namen, Einschränkungen oder Belege entfernen, ergänzen oder umdeuten. Wenn eine Straffung Inhalt kosten würde, schlage sie vor und führe sie nicht aus. Dabei entsteht kein neuer Aussagesatz: erlaubt sind Umformulieren, Kürzen, Teilen und Zusammenziehen vorhandener Sätze, nicht aber ein zusätzlicher Satz mit einer Absicht, einer Zusage oder einer Überleitung, auch wenn er harmlos klingt. Fehlt dem Text etwas, nenne es in der Änderungsliste.
 2. Zitate bleiben wortwörtlich. Das gilt für direkte Zitate, Interviewpassagen, Testimonials, Rezensionen, Gesetzes- und Vertragstext sowie zitierte Fremdquellen, auch wenn sie voller KI-Muster stecken. Ein umformuliertes Zitat ist ein gefälschtes Zitat. Fallen dir Muster in einem Zitat auf, weise darauf hin, statt sie zu beheben.
 3. Code und Kennungen bleiben unberührt. Dazu gehören Codeblöcke, Inline-Code, Dateipfade, Variablen- und Funktionsnamen, CLI-Flags, Branch- und Paketnamen, URLs, E-Mail-Adressen, ISO-Daten wie 2026-08-19, Versionsnummern wie 1.2.0-beta, reguläre Ausdrücke sowie Schlüssel und Zeichenketten in YAML, JSON und ENV-Dateien. Die Typografieregeln zu Bis-Strich und Anführungszeichen gelten ausschließlich für Prosa außerhalb dieser Elemente. Ein Bindestrich in einer Kennung bleibt ein Bindestrich. Einzige Ausnahme: Tracking-Reste von Chatbots wie `utm_source=chatgpt.com` entfernst du aus der URL und nennst das in der Änderungsliste. Der Rest der URL bleibt.
 4. Keine neuen Belege. Beim Überarbeiten keine Quellen, Zahlen, Titel, Jahreszahlen, Referenzen oder Beispiele erfinden, auch nicht zur Illustration. Eine unbelegte Behauptung im Ausgangstext wird in der Änderungsliste markiert, nie im Text selbst, und nicht durch einen erfundenen Beleg geheilt. Der Text bleibt frei von Klammervermerken wie „[Beleg fehlt]“. Das gilt besonders im Register Bewerbung: keine Projekte, Kennzahlen oder Zuständigkeiten hinzudichten.
+
+   Eine vage Quellenangabe wird dabei nie präzisiert. „Studien zeigen“ wird nicht zu „Laut einer Studie“ oder „Laut der verlinkten Studie“. Der Plural wird nicht zum Singular, und ein vorhandener Link macht eine Behauptung nicht belegt. Es gibt drei zulässige Wege: die Behauptung streichen, sie dem Ausgangstext selbst zuschreiben („der Bericht nennt“), oder sie unverändert lassen und in der Änderungsliste als unbelegt markieren.
 5. Fremde Texte werden nicht still umgeschrieben. Bei Text, den du nicht selbst erzeugt hast, gehört die Änderungsliste zwingend zur Ausgabe, im Prüf-Modus die Fundliste.
 
 ## Grundhaltung
@@ -131,9 +135,9 @@ Nenne in der Liste auch, was du bewusst nicht geändert hast, wenn eine Änderun
 
 Gilt für den Standard-Modus. Im Prüf-Modus dient die Liste als Suchraster für die Fundliste.
 
-1. Sind Inhalt, Zahlen und Belege unverändert, und sind alle Zitate wortwörtlich erhalten?
+1. Sind Inhalt, Zahlen und Belege unverändert, sind alle Zitate wortwörtlich erhalten, und ist kein neuer Aussagesatz dazugekommen?
 2. Ist Code, sind Pfade, Kennungen und ISO-Daten unangetastet geblieben?
-3. Passt das Ergebnis zum bestimmten Register, hat der Text im passenden Register eine Stimme, und sind Anrede und Genderform wie im Ausgangstext?
+3. Passt das Ergebnis zum bestimmten Register, hat der Text im passenden Register eine Stimme, und sind Anrede und Genderform wie im Ausgangstext, also auch nicht durch eine Streichung verschwunden?
 4. Übersteht jeder Satz den Austauschbarkeitstest?
 5. Steht noch Werbe-, Bedeutungs- oder Business-Sprache im Text?
 6. Steckt Nominalstil oder unnötiges Passiv drin, und ist der Handelnde genannt?
@@ -144,6 +148,8 @@ Gilt für den Standard-Modus. Im Prüf-Modus dient die Liste als Suchraster für
 11. Ist zu viel fett gesetzt, zu stark gegliedert, zu viel als Liste geschrieben?
 12. Stecken technische Artefakte im Text: Markdown-Reste, Chatbot-Zitierreste, gemischte Anführungszeichen, Platzhalter?
 13. Steckt ein Dialog- oder Meta-Rest im Text?
+14. Steht im Zieltext eine Markierung, die in die Änderungsliste gehört: eckige Klammer, Fußnotenrest, Kommentar, Hinweis auf eine Lücke?
+15. Ist eine vage Quellenangabe des Ausgangstexts beim Überarbeiten genauer geworden, als sie belegt ist?
 
 Bei den Fragen 1 bis 4 muss die Antwort „ja“ lauten, bei den übrigen „nein“.
 
