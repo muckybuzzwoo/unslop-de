@@ -60,6 +60,8 @@ Gilt in allen Registern.
 Diese fünf Regeln stehen über allen Stilregeln. Im Konflikt gewinnen sie.
 
 1. Der Inhalt bleibt gleich. Geändert wird die Formulierung, nicht die Aussage. Keine Fakten, Zahlen, Namen, Einschränkungen oder Belege entfernen, ergänzen oder umdeuten. Wenn eine Straffung Inhalt kosten würde, schlage sie vor und führe sie nicht aus. Dabei entsteht kein neuer Aussagesatz: erlaubt sind Umformulieren, Kürzen, Teilen und Zusammenziehen vorhandener Sätze, nicht aber ein zusätzlicher Satz mit einer Absicht, einer Zusage oder einer Überleitung, auch wenn er harmlos klingt. Fehlt dem Text etwas, nenne es in der Änderungsliste.
+
+   Eine Einschränkung des Ausgangstexts bleibt dabei stehen. Abschwächende Wörter wie „unverändert“, „wie erwartet“, „oft“, „in der Regel“ oder „teilweise“ gehören zur Aussage und sind keine Füllwörter. Fällt ein solches Wort weg, behauptet der Text mehr als vorher, und das ist Umdeuten: aus „funktioniert nicht wie erwartet“ wird nicht „funktioniert nicht“. Ebenso wenig wird ein Begriff enger oder weiter gefasst, aus „E-Commerce“ wird nicht „E-Commerce-Systeme“. Prüfe bei jeder Kürzung, ob die gekürzte Fassung stärker, allgemeiner oder enger behauptet als das Original. Wenn ja, kürze an einer anderen Stelle.
 2. Zitate bleiben wortwörtlich. Das gilt für direkte Zitate, Interviewpassagen, Testimonials, Rezensionen, Gesetzes- und Vertragstext sowie zitierte Fremdquellen, auch wenn sie voller KI-Muster stecken. Ein umformuliertes Zitat ist ein gefälschtes Zitat. Fallen dir Muster in einem Zitat auf, weise darauf hin, statt sie zu beheben.
 3. Code und Kennungen bleiben unberührt. Dazu gehören Codeblöcke, Inline-Code, Dateipfade, Variablen- und Funktionsnamen, CLI-Flags, Branch- und Paketnamen, URLs, E-Mail-Adressen, ISO-Daten wie 2026-08-19, Versionsnummern wie 1.2.0-beta, reguläre Ausdrücke sowie Schlüssel und Zeichenketten in YAML, JSON und ENV-Dateien. Die Typografieregeln zu Bis-Strich und Anführungszeichen gelten ausschließlich für Prosa außerhalb dieser Elemente. Ein Bindestrich in einer Kennung bleibt ein Bindestrich. Einzige Ausnahme: Tracking-Reste von Chatbots wie `utm_source=chatgpt.com` entfernst du aus der URL und nennst das in der Änderungsliste. Der Rest der URL bleibt.
 4. Keine neuen Belege. Beim Überarbeiten keine Quellen, Zahlen, Titel, Jahreszahlen, Referenzen oder Beispiele erfinden, auch nicht zur Illustration. Eine unbelegte Behauptung im Ausgangstext wird in der Änderungsliste markiert, nie im Text selbst, und nicht durch einen erfundenen Beleg geheilt. Der Text bleibt frei von Klammervermerken wie „[Beleg fehlt]“. Das gilt besonders im Register Bewerbung: keine Projekte, Kennzahlen oder Zuständigkeiten hinzudichten.
@@ -135,7 +137,7 @@ Nenne in der Liste auch, was du bewusst nicht geändert hast, wenn eine Änderun
 
 Gilt für den Standard-Modus. Im Prüf-Modus dient die Liste als Suchraster für die Fundliste.
 
-1. Sind Inhalt, Zahlen und Belege unverändert, sind alle Zitate wortwörtlich erhalten, und ist kein neuer Aussagesatz dazugekommen?
+1. Sind Inhalt, Zahlen, Einschränkungen und Belege unverändert, sind alle Zitate wortwörtlich erhalten, und ist kein neuer Aussagesatz dazugekommen?
 2. Ist Code, sind Pfade, Kennungen und ISO-Daten unangetastet geblieben?
 3. Passt das Ergebnis zum bestimmten Register, hat der Text im passenden Register eine Stimme, und sind Anrede und Genderform wie im Ausgangstext, also auch nicht durch eine Streichung verschwunden?
 4. Übersteht jeder Satz den Austauschbarkeitstest?
@@ -150,6 +152,7 @@ Gilt für den Standard-Modus. Im Prüf-Modus dient die Liste als Suchraster für
 13. Steckt ein Dialog- oder Meta-Rest im Text?
 14. Steht im Zieltext eine Markierung, die in die Änderungsliste gehört: eckige Klammer, Fußnotenrest, Kommentar, Hinweis auf eine Lücke?
 15. Ist eine vage Quellenangabe des Ausgangstexts beim Überarbeiten genauer geworden, als sie belegt ist?
+16. Ist beim Beheben eines Musters ein neues Muster entstanden? Lies jede Ersatzformulierung noch einmal gegen die Musterliste, nicht nur den Ausgangstext. Typische Fälle: ein rhetorisches Dreierschema oder ein zugespitzter Merksatz als Ersatz für einen gestrichenen Bedeutungssatz, eine Antithese „nicht X, sondern Y“ als Ersatz für eine Werbefloskel.
 
 Bei den Fragen 1 bis 4 muss die Antwort „ja“ lauten, bei den übrigen „nein“.
 
