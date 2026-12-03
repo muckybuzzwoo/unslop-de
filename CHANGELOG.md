@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.2.0 (2026-12-03)
+
+Closes all 13 rule gaps that stood open after 1.1.0. Seven were decisions about how the skill should behave, six were rules that were simply missing.
+
+Added
+- Fifth register **Meinungstext** (essay, commentary, blog post, opinion post): first person, "Stimme" in full. The stance is the point of the text, so it is neither cut nor amplified, an opinion is never rewritten into a fact, and an appeal to the reader stays an appeal. Sachtext now names "berichtender Artikel" and points an article with a stance at the new register.
+- The register is chosen by what a text does, not by the platform it sits on: a LinkedIn profile text is Bewerbung, a post promoting a project is Werbetext, a post arguing a position is Meinungstext. `references/register-bewerbung.md` is read only when the text applies for a job or a contract.
+- Definition of content, under "Austauschbarkeitstest": a sentence carries content when it names a fact, number, name, date, commitment or constraint that is not already stated elsewhere. In Meinungstext a stance counts too. Everything else is an empty slot and goes, however short the text becomes. Schutzregel 1 protects content, not length.
+- Rescue rule in Schutzregel 1: deleting a sentence moves its names, numbers, dates, evidence and qualifiers into a sentence that stays. If none can take the item, it stays where it is rather than disappear, and the change list marks the spot. No new sentence is built for it. Generalises the rescue that existed for the Anrede.
+- Rule for duplication across a whole text in `references/muster.md`: a later chapter repeating an earlier one may be merged into it when it adds no fact, number or constraint. The largest cut in a long text. Self-check item 7 asks for it.
+- Recognition rule for a quote without quotation marks: a speech marker ("sagte", "laut", "so Frau X"), a block quote, or a testimonial/review layout. Everything else is normal text.
+- Subject lines, titles and subheadings belong to the target text and are revised, but only from what the text already says. Every changed heading goes in the change list, because subjects are often set elsewhere.
+- Fifth test input `tests/input/05-essay-meinungstext.md` with 14 checks for the new register.
+
+Changed
+- A non-German target text is now **revised in its own language** instead of only being asked about. The skill says in one sentence that it is built for German, never translates unasked, and offers a German version at the end. Register, Schutzregeln, Austauschbarkeitstest and self-check all still apply; Du/Sie and the gender rule stand down until a German version is wanted, and quotation marks and dashes follow the target language.
+- Qualifiers are protected as whole phrases, not only single words: "nach aktuellem Stand", "nach derzeitiger Planung", "voraussichtlich", "Stand heute". Intensifiers count the same way in the other direction: "der festen Überzeugung" does not become "überzeugt". A merge of two sentences must carry both across. Self-check item 1 asks for names, qualifiers and intensifiers.
+- The actor of a passive counts as named when he appears anywhere in the text, not only in the same sentence. A mail that says "wir" throughout has an actor even where the passive sentence omits it. The passive stays only when nobody in the whole text can be identified.
+- The Du/Sie question drops in Sachtext, where the register prescribes third person, and for a non-German target text.
+- "Stimme" points 3 and 4 may stay unmet: stance and contradiction come from the source only, and the change list names what the text lacks instead of inventing it.
+- The change list is always headed "Änderungsliste", and its first bullet names the chosen register.
+- Schutzregel 3: the question mark goes with `utm_source=chatgpt.com` when it is the only query parameter.
+- Writing to a target file other than the source needs no confirmation; the confirmation protects the source file.
+
+Tested
+- Suite grown from 33 checks to **49**. Three of the new checks were written mid-session because a blind run broke a rule nothing tested: a dropped qualifier (01.12), and a name lost with the sentence that carried it (02.13).
+- Blind run 7: 47 of 47, but it dropped "Nach aktuellem Stand". Run 8: 46 of 48, exposing the passive-actor rule being read as "not in this sentence" and the intensifier gap. Run 9: 47 of 49, exposing the missing general rescue rule. **Blind run 10: 49 of 49.** All four runs used a fresh agent that had not read `tests/expected.md`, `results-*.md` or any `tests/output*/`.
+- Seven discretionary points are still open and listed at the end of `tests/results-2026-12-03.md`: hashtags and emojis in a social post, the Markdown change-list heading over an e-mail, number formatting in a non-German text, and similar. Two runs resolved some of them differently and both followed the skill.
+
+SKILL.md is 195 lines, `references/muster.md` 173. The documented limit for SKILL.md is 500.
+
 ## 1.1.0 (2026-12-03)
 
 Added
