@@ -4,8 +4,9 @@ CLAUDE.md
 # Test run outputs (contain local paths)
 tests/output*/
 
-# Release artifact, rebuilt per release
+# Release artifacts, rebuilt per release
 unslop-de-skill.zip
+*.skill
 
 # Session handoffs (local only)
 .claude/session-handoffs/
